@@ -1,0 +1,15 @@
+﻿.title {
+    color: white;
+}
+
+.new-year-theme {
+    background-image: url("../images/happy-new-year.jfif");
+    background-attachment: fixed;
+    background-size: auto;
+    background-repeat: no-repeat;
+}
+
+#give_present {
+    border-radius: 20px;
+    width: 200px;
+}
