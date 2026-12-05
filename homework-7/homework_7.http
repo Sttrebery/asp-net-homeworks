@@ -1,0 +1,40 @@
+﻿@urlBase = http://localhost:5248
+
+### product list
+GET {{urlBase}}/products
+
+### product found
+GET {{urlBase}}/products/2
+
+### incorrect ID (Warning, 400)
+GET {{urlBase}}/products/-2
+
+### product not found (Warning, 404)
+GET {{urlBase}}/products/1001
+
+### product succesfully created (201)
+POST {{urlBase}}/products
+Content-Type: application/json
+
+{
+  "Name": "Монитор",
+  "Price": 15000
+}
+
+### product has incorrect data (Warning, 400)
+POST {{urlBase}}/products
+Content-Type: application/json
+
+{
+  "Name": "",
+  "Price": -15000
+}
+
+### delete product (204)
+DELETE {{urlBase}}/products/2
+
+### Намеренная ошибка для проверки middleware (Error, 500)
+GET {{urlBase}}/error
+
+### Имитация критической ошибки  (Critical, 500)
+GET {{urlBase}}/critical

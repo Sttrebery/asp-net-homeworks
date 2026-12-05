@@ -1,0 +1,51 @@
+[Information] Microsoft.Hosting.Lifetime: Now listening on: http://localhost:5248
+[Information] Microsoft.Hosting.Lifetime: Application started. Press Ctrl+C to shut down.
+[Information] Microsoft.Hosting.Lifetime: Hosting environment: Development
+[Information] Microsoft.Hosting.Lifetime: Content root path: D:\TOP\ASP_NET\Homeworks\homework-7
+[Information] homework_7.Middleware.RequestLoggingMiddleware: Request started: GET /
+[Information] homework_7.Middleware.RequestLoggingMiddleware: Request completed: GET /, status: 404, time: 1 ms
+[Information] homework_7.Middleware.RequestLoggingMiddleware: Request started: GET /products
+[Information] homework_7.Models.Product: Returned product list (3 items) for GET /products
+[Information] homework_7.Middleware.RequestLoggingMiddleware: Request completed: GET /products, status: 200, time: 12 ms
+[Information] homework_7.Middleware.RequestLoggingMiddleware: Request started: GET /products
+[Information] homework_7.Models.Product: Returned product list (3 items) for GET /products
+[Information] homework_7.Middleware.RequestLoggingMiddleware: Request completed: GET /products, status: 200, time: 0 ms
+[Information] homework_7.Middleware.RequestLoggingMiddleware: Request started: GET /favicon.ico
+[Information] homework_7.Middleware.RequestLoggingMiddleware: Request completed: GET /favicon.ico, status: 404, time: 0 ms
+[Information] homework_7.Middleware.RequestLoggingMiddleware: Request started: GET /products
+[Information] homework_7.Models.Product: Returned product list (3 items) for GET /products
+[Information] homework_7.Middleware.RequestLoggingMiddleware: Request completed: GET /products, status: 200, time: 0 ms
+[Information] homework_7.Middleware.RequestLoggingMiddleware: Request started: GET /products/2
+[Debug] Program: Started getting product 2: GET /products/2
+[Information] Program: Product 2 found
+[Information] homework_7.Middleware.RequestLoggingMiddleware: Request completed: GET /products/2, status: 200, time: 1 ms
+[Information] homework_7.Middleware.RequestLoggingMiddleware: Request started: GET /products/-2
+[Debug] Program: Started getting product -2: GET /products/-2
+[Warning] Program: Invalid product id: -2
+[Information] homework_7.Middleware.RequestLoggingMiddleware: Request completed: GET /products/-2, status: 400, time: 6 ms
+[Information] homework_7.Middleware.RequestLoggingMiddleware: Request started: GET /products/1001
+[Debug] Program: Started getting product 1001: GET /products/1001
+[Warning] Program: Product 1001 not found
+[Information] homework_7.Middleware.RequestLoggingMiddleware: Request completed: GET /products/1001, status: 404, time: 2 ms
+[Information] homework_7.Middleware.RequestLoggingMiddleware: Request started: POST /products
+[Information] homework_7.Models.Product: Product created with id: 4 
+[Information] homework_7.Middleware.RequestLoggingMiddleware: Request completed: POST /products, status: 201, time: 11 ms
+[Information] homework_7.Middleware.RequestLoggingMiddleware: Request started: GET /products
+[Information] homework_7.Models.Product: Returned product list (4 items) for GET /products
+[Information] homework_7.Middleware.RequestLoggingMiddleware: Request completed: GET /products, status: 200, time: 0 ms
+[Information] homework_7.Middleware.RequestLoggingMiddleware: Request started: POST /products
+[Warning] homework_7.Models.Product: Invalid product data: , -15000
+[Information] homework_7.Middleware.RequestLoggingMiddleware: Request completed: POST /products, status: 400, time: 14 ms
+[Information] homework_7.Middleware.RequestLoggingMiddleware: Request started: DELETE /products/2
+[Information] homework_7.Models.Product: Product 2 deleted
+[Information] homework_7.Middleware.RequestLoggingMiddleware: Request completed: DELETE /products/2, status: 204, time: 1 ms
+[Information] homework_7.Middleware.RequestLoggingMiddleware: Request started: GET /products
+[Information] homework_7.Models.Product: Returned product list (3 items) for GET /products
+[Information] homework_7.Middleware.RequestLoggingMiddleware: Request completed: GET /products, status: 200, time: 0 ms
+[Information] homework_7.Middleware.RequestLoggingMiddleware: Request started: GET /error
+[Error] homework_7.Middleware.RequestLoggingMiddleware: Request failed: GET /error
+[Information] homework_7.Middleware.RequestLoggingMiddleware: Request completed: GET /error, status: 500, time: 12 ms
+[Information] homework_7.Middleware.RequestLoggingMiddleware: Request started: GET /critical
+[Critical] Program: Critical component failure (simulation): GET /critical
+[Information] homework_7.Middleware.RequestLoggingMiddleware: Request completed: GET /critical, status: 500, time: 1 ms
+[Information] Microsoft.Hosting.Lifetime: Application is shutting down...
