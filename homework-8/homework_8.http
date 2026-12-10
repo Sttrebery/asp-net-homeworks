@@ -1,0 +1,91 @@
+﻿@urlBase = http://localhost:5154
+
+### get current theme
+GET {{urlBase}}/theme
+Accept: application/json
+
+### set theme
+POST {{urlBase}}/theme?theme=light
+Accept: application/json
+Content-Type: application/json
+
+### reset theme (using default one)
+DELETE {{urlBase}}/theme
+Accept: application/json
+Content-Type: application/json
+
+### get cart visits (0)
+GET {{urlBase}}/visits
+Accept: application/json
+
+### get empty cart
+GET {{urlBase}}/cart
+Accept: application/json
+
+### add product into cart
+POST {{urlBase}}/cart/items
+Accept: application/json
+Content-Type: application/json
+
+{
+  "name": "Кофе",
+  "price": 599.0,
+  "quantity": 3
+}
+
+
+###  add another product into cart
+POST {{urlBase}}/cart/items
+Content-Type: application/json
+
+{
+  "name": "Black tea",
+  "price": 99.50,
+  "quantity": 2
+}
+
+### get cart
+GET {{urlBase}}/cart
+Accept: application/json
+
+### incorrect data (quantity is zero)
+POST {{urlBase}}/cart/items
+Content-Type: application/json
+
+{
+  "name": "Чай с бергамотом",
+  "price": 99.50,
+  "quantity": 0
+}
+
+### incorrect data (quantity is negative)
+POST {{urlBase}}/cart/items
+Content-Type: application/json
+
+{
+  "name": "Чай с бергамотом",
+  "price": 99.50,
+  "quantity": -2
+}
+
+### incorrect data (price isnt decimal)
+POST {{urlBase}}/cart/items
+Content-Type: application/json
+
+{
+  "name": "Чай с бергамотом",
+  "price": "afe",
+  "quantity": 2
+}
+
+### clear cart
+DELETE {{urlBase}}/cart
+Accept: application/json
+
+### check for empty cart
+GET {{urlBase}}/cart
+Accept: application/json
+
+### get actual number of visits
+GET {{urlBase}}/visits
+Accept: application/json
