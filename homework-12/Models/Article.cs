@@ -4,7 +4,6 @@ namespace homework_12.Models;
 
 public class Article
 {
-    [Required]
     public int Id { get; set; }
     
     [Required]
@@ -19,7 +18,7 @@ public class Article
     public string Author { get; set; }
     
     [Required]
-    public DateTime CreatedAt { get; set; } =  DateTime.Now;
+    public DateTime CreatedAt { get; set; }
     
     public DateTime? UpdatedAt { get; set; }
 }
