@@ -21,7 +21,6 @@ public static class ArticleMapper
 
     public static Article ToModel(this ArticleCreateDto dto) => new()
     {
-        // тоже проверить
         Title = dto.Title,
         Content = dto.Content,
         Author = dto.Author
@@ -33,7 +32,6 @@ public static class ArticleMapper
         Id = dto.Id,
         Title = dto.Title,
         Content = dto.Content,
-        Author = dto.Author,
-        UpdatedAt = DateTime.UtcNow
+        Author = dto.Author
     };
 }

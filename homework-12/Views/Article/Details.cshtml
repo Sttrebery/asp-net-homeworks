@@ -1,0 +1,31 @@
+@using homework_12
+@model homework_12.DTOs.ArticleDto
+
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+    ViewData["Title"] = "Детальная информация о статье";
+    Layout = "_Layout";
+}
+
+<div class="details-container">
+    <div class="details-header">
+        <span class="details-badge">ID: @Model.Id</span>
+        <h1 class="details-title">@Model.Title</h1>
+
+        <div class="details-meta">
+            <span><strong>Автор:</strong> @Model.Author</span>
+            <span><strong>Создана:</strong> @(TimeZoneInfo.ConvertTimeFromUtc(Model.CreatedAt, TimeZoneHelper.UserTimeZone))</span>
+            @if (Model.UpdatedAt is not null)
+            {
+                <span><strong>Последнее обновление:</strong> @(TimeZoneInfo.ConvertTimeFromUtc(Model.UpdatedAt.Value, TimeZoneHelper.UserTimeZone))</span>
+            }
+        </div>
+    </div>
+
+    <div class="details-content">@Model.Content</div>
+
+    <div class="details-actions">
+        <a asp-action="Index" class="btn-back">Вернуться к списку</a>
+    </div>
+</div>

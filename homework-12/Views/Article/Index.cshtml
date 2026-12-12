@@ -1,0 +1,59 @@
+﻿@using homework_12
+@model homework_12.ViewModels.ArticleIndexViewModel
+
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+    ViewData["Title"] = "Главная - Список статей";
+    Layout = "_Layout";
+}
+
+<div class="index-container">
+    <h1 class="index-title">Список статей</h1>
+
+    <div class="toolbar">
+        <form asp-action="Index" asp-route-author="@Model.Author" method="get" class="search-form">
+            <fieldset class="search-fieldset">
+                <legend>Поиск статей</legend>
+                <input type="text" asp-for="Author" class="search-input" placeholder="Введите автора" />
+                <button type="submit" class="btn btn-search">Поиск</button>
+            </fieldset>
+        </form>
+
+        <a asp-action="CreatePage" class="btn btn-add">+ Добавить статью</a>
+    </div>
+
+    <table class="articles-table">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Название</th>
+            <th>Автор</th>
+            <th>Последнее изменение</th>
+            <th>Действие</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var article in Model.Articles)
+        {
+            <tr>
+                <td>@article.Id</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@article.Id" class="article-link">@article.Title</a>
+                </td>
+                <td>@article.Author</td>
+                <td>@(TimeZoneInfo.ConvertTimeFromUtc(article.UpdatedAt ?? article.CreatedAt, TimeZoneHelper.UserTimeZone))</td>
+                <td>
+                    <div class="actions-cell">
+                        <a asp-action="EditPage" asp-route-id="@article.Id" class="btn btn-edit">Редактировать</a>
+
+                        <form asp-action="Delete" asp-route-id="@article.Id" method="post" class="delete-form">
+                            <button type="submit" class="btn btn-delete">Удалить</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
