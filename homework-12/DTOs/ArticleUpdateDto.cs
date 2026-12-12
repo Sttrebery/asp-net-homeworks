@@ -4,7 +4,7 @@ namespace homework_12.DTOs;
 
 public record ArticleUpdateDto(
     [Required]
-    [Range(1, int.MaxValue)]
+    [Range(1, int.MaxValue, ErrorMessage = "Invalid article Id")]
     int Id,
     
     [Required]

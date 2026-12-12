@@ -8,7 +8,6 @@ namespace homework_12.Controllers;
 [Route("articles")]
 public class ArticleController(IArticleService service) : Controller
 {
-    //todo: добавить поиск по автору/названию
     [HttpGet]
     public async Task<IActionResult> Index([FromQuery] string? author, CancellationToken ct)
     {

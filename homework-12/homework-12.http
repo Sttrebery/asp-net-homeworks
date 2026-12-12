@@ -1,0 +1,85 @@
+﻿@urlBase = http://localhost:5195
+
+### list of articles
+GET {{urlBase}}/api/articles
+Accept: application/json
+
+### list of articles by author
+GET {{urlBase}}/api/articles?author=ов
+Accept: application/json
+
+### get article by id
+GET {{urlBase}}/api/articles/2
+Accept: application/json
+
+### try get article by incorrect id
+GET {{urlBase}}/api/articles/-2
+Accept: application/json
+
+### try create article with incorrect data
+POST {{urlBase}}/api/articles/create
+Accept: application/json
+Content-Type: application/json
+
+{
+  "title": "",
+  "author": "",
+  "content": ""
+}
+
+###  create article 
+POST {{urlBase}}/api/articles/create
+Accept: application/json
+Content-Type: application/json
+
+{
+  "title": "dd",
+  "author": "ewf",
+  "content": "some content"
+}
+
+### update article
+PUT {{urlBase}}/api/articles/edit
+Accept: application/json
+Content-Type: application/json
+
+{
+  "id": 6,
+  "title": "Microsoft Explorer",
+  "author": "Nikolay",
+  "content": "New content"
+}
+
+### update article by incorrect id
+PUT {{urlBase}}/api/articles/edit
+Accept: application/json
+Content-Type: application/json
+
+{
+  "id": -1,
+  "title": "dd",
+  "author": "ewf",
+  "content": "dfwfwf"
+}
+
+### update article with incorrect data
+PUT {{urlBase}}/api/articles/edit
+Accept: application/json
+Content-Type: application/json
+
+{
+  "id": 6,
+  "title": "",
+  "author": "ewf",
+  "content": ""
+}
+
+### try delete article with incorrect id 
+DELETE {{urlBase}}/api/articles/-1/delete
+Accept: application/json
+Content-Type: application/json
+
+### delete article
+DELETE {{urlBase}}/api/articles/6/delete
+Accept: application/json
+Content-Type: application/json
