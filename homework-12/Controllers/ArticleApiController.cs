@@ -66,8 +66,12 @@ public class ArticleApiController(IArticleService service) : ControllerBase
     [HttpDelete("{id:int}/delete")]
     public async Task<ActionResult> DeleteBook([FromRoute] int id, CancellationToken ct)
     {
-        await service.DeleteArticle(id, ct);
-        return NoContent();
+        if (await service.DeleteArticle(id, ct))
+        {
+            return NoContent();
+        }
+        
+        return NotFound();
     }
     
 }

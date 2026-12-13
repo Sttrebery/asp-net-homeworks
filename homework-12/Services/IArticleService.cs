@@ -14,5 +14,5 @@ public interface IArticleService
 
     Task<ArticleDto> UpdateArticle(ArticleUpdateDto dto, CancellationToken ct);
     
-    Task DeleteArticle(int id, CancellationToken ct);
+    Task<bool> DeleteArticle(int id, CancellationToken ct);
 }

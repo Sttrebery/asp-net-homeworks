@@ -14,5 +14,5 @@ public interface IArticleRepository
     
     Task<Article> Update(Article article, CancellationToken ct);
     
-    Task DeleteById(int id, CancellationToken ct);
+    Task<bool> DeleteById(int id, CancellationToken ct);
 }

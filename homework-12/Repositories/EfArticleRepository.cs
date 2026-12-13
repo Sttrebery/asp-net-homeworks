@@ -54,14 +54,18 @@ public class EfArticleRepository(AppDbContext context) : IArticleRepository
         }
     }
 
-    public async Task DeleteById(int id, CancellationToken ct)
+    public async Task<bool> DeleteById(int id, CancellationToken ct)
     {
         var article = await FindById(id, ct);
 
-        if (article is not null)
+        if (article is null)
         {
-            context.Articles.Remove(article);
-            await context.SaveChangesAsync(ct);
+            return false;
         }
+        
+        context.Articles.Remove(article);
+        await context.SaveChangesAsync(ct);
+        
+        return true;
     }
 }
