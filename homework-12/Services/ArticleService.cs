@@ -5,12 +5,15 @@ using Microsoft.Extensions.Caching.Hybrid;
 
 namespace homework_12.Services;
 
-public class ArticleService(IArticleRepository repository, HybridCache cache) : IArticleService
+public class ArticleService(IArticleRepository repository, HybridCache cache, 
+    ILogger<ArticleService> logger) : IArticleService
 {
     public async Task<List<ArticleDto>> ListArticles(CancellationToken ct)
     {
         return await cache.GetOrCreateAsync(CacheKeys.ArticleListCacheKey, async cancellationToken =>
         {
+            logger.LogInformation("Requesting article list from DB");
+            
             var articles = await repository.FindAll(cancellationToken);
             return articles.ToDto();
         }, cancellationToken: ct);
@@ -20,6 +23,8 @@ public class ArticleService(IArticleRepository repository, HybridCache cache) : 
     {
         return await cache.GetOrCreateAsync(CacheKeys.ArticleCacheKey + id, async cancellationToken =>
         {
+            logger.LogInformation("Requesting article [Id=${Id}] from DB", id);
+            
             var article = await repository.FindById(id, cancellationToken);
         
             return article is null? throw new KeyNotFoundException($"Article with id {id} not found") : article.ToDto();
