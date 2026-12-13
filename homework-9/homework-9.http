@@ -1,0 +1,90 @@
+﻿@urlBase = http://localhost:5237
+
+### list books
+GET {{urlBase}}/books
+Accept: application/json
+
+### get book by id
+GET {{urlBase}}/books/1
+Accept: application/json
+
+
+### create book
+POST {{urlBase}}/books
+Accept: application/json
+Content-Type: application/json
+
+{
+  "name": "Clean Code",
+  "author": "Robert Martin"
+}
+
+###
+POST {{urlBase}}/books
+Accept: application/json
+Content-Type: application/json
+
+{
+  "name": "1984",
+  "author": "George Orwell"
+}
+
+### 
+POST {{urlBase}}/books
+Accept: application/json
+Content-Type: application/json
+
+{
+  "name": "Pride and Prejudice",
+  "author": "Jane Austen"
+}
+
+
+### update book
+PUT {{urlBase}}/books
+Accept: application/json
+Content-Type: application/json
+
+{
+  "id": 1,
+  "name": "Clean Architecture",
+  "author": "Robert Martin"
+}
+
+### update book (incorrect id)
+PUT {{urlBase}}/books
+Accept: application/json
+Content-Type: application/json
+
+{
+  "id": -10,
+  "name": "Clean Architecture",
+  "author": "Robert Martin"
+}
+
+### delete book
+DELETE {{urlBase}}/books/3
+Accept: application/json
+
+
+
+### тесты для прогнозов погоды 
+### 1. Первый запрос (CACHE MISS -> чтение из БД через EF Core)
+GET {{urlBase}}/weather/Moscow
+Accept: application/json
+
+### 2. Повторный запрос сразу (CACHE HIT -> чтение из памяти, сбрасывает SlidingExpiration)
+GET {{urlBase}}/weather/moscow
+Accept: application/json
+
+### 3. Проверка скользящего срока (запускайте каждые 10 сек до 45-й секунды: должен быть CACHE HIT без обращения к БД)
+GET {{urlBase}}/weather/London
+Accept: application/json
+
+### 4. Проверка отсутствия обращений (подождите > 15 сек без запросов и выполните запрос: сработает коллбэк вытеснения и заново пройдет CACHE MISS)
+GET {{urlBase}}/weather/Tokyo
+Accept: application/json
+
+### 5. Запрос несуществующего города (ожидается 404 Not Found и кэширование null на 5 сек)
+GET {{urlBase}}/weather/Atlantis
+Accept: application/json
