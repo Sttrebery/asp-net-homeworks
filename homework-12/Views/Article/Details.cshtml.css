@@ -62,7 +62,7 @@
     gap: 12px;
 }
 
-.btn-back {
+.details-actions ::deep .btn-back {
     display: inline-block;
     padding: 10px 20px;
     background-color: #e2e8f0;
@@ -74,6 +74,6 @@
     transition: background-color 0.2s;
 }
 
-.btn-back:hover {
+.details-actions ::deep .btn-back:hover {
     background-color: #cbd5e1;
 }

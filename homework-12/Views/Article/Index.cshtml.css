@@ -20,7 +20,7 @@
     margin-bottom: 24px;
 }
 
-.search-form {
+.toolbar ::deep .search-form {
     flex: 1;
     max-width: 440px;
 }
@@ -41,7 +41,7 @@
     padding: 0 6px;
 }
 
-.search-input {
+.search-fieldset ::deep .search-input {
     flex: 1;
     padding: 8px 12px;
     border: 1px solid #cbd5e1;
@@ -49,12 +49,12 @@
     font-size: 14px;
 }
 
-.search-input:focus {
+.search-fieldset ::deep .search-input:focus {
     outline: none;
     border-color: #2563eb;
 }
 
-.btn {
+.index-container ::deep .btn {
     padding: 9px 16px;
     border-radius: 6px;
     font-size: 14px;
@@ -77,13 +77,13 @@
     background-color: #1e293b;
 }
 
-.btn-add {
+.index-container ::deep .btn-add {
     background-color: #2563eb;
     color: #ffffff;
     padding: 11px 20px;
 }
 
-.btn-add:hover {
+.index-container ::deep .btn-add:hover {
     background-color: #1d4ed8;
 }
 
@@ -115,7 +115,7 @@
     background-color: #f8fafc;
 }
 
-.article-link {
+.articles-table ::deep .article-link {
     color: #2563eb;
     font-weight: 600;
     text-decoration: none;
@@ -131,19 +131,19 @@
     align-items: center;
 }
 
-.delete-form {
+.actions-cell ::deep .delete-form {
     display: inline;
     margin: 0;
 }
 
-.btn-edit {
+.actions-cell ::deep .btn-edit {
     background-color: #f59e0b;
     color: #ffffff;
     padding: 6px 12px;
     font-size: 13px;
 }
 
-.btn-edit:hover {
+.actions-cell ::deep .btn-edit:hover {
     background-color: #d97706;
 }
 

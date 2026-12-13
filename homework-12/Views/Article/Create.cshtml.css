@@ -24,15 +24,14 @@
     flex-direction: column;
 }
 
-.form-label {
+.form-group ::deep .form-label {
     font-weight: 600;
     margin-bottom: 8px;
     color: #334155;
     font-size: 15px;
 }
 
-.form-input,
-.form-textarea {
+.form-group ::deep .form-input {
     width: 100%;
     padding: 10px 14px;
     border: 1px solid #cbd5e1;
@@ -43,20 +42,36 @@
     transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-.form-input:focus,
-.form-textarea:focus {
+.form-group ::deep .form-textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: inherit;
+    box-sizing: border-box;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group ::deep .form-input:focus {
     outline: none;
     border-color: #2563eb;
     box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
 }
 
-.form-textarea {
+.form-group ::deep .form-textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.form-group ::deep .form-textarea {
     min-height: 320px;
     resize: vertical;
     line-height: 1.5;
 }
 
-.validation-error {
+.form-group ::deep .validation-error {
     color: #dc2626;
     font-size: 13px;
     margin-top: 6px;
@@ -68,7 +83,7 @@
     margin-top: 28px;
 }
 
-.btn {
+.form-actions ::deep .btn {
     padding: 10px 22px;
     border-radius: 8px;
     font-size: 15px;
@@ -82,20 +97,20 @@
     transition: background-color 0.2s;
 }
 
-.btn-primary {
+.form-actions ::deep .btn-primary {
     background-color: #2563eb;
     color: #ffffff;
 }
 
-.btn-primary:hover {
+.form-actions ::deep .btn-primary:hover {
     background-color: #1d4ed8;
 }
 
-.btn-secondary {
+.form-actions ::deep .btn-secondary {
     background-color: #e2e8f0;
     color: #334155;
 }
 
-.btn-secondary:hover {
+.form-actions ::deep .btn-secondary:hover {
     background-color: #cbd5e1;
 }
