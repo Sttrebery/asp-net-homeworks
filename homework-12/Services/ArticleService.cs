@@ -1,12 +1,13 @@
 ﻿using homework_12.DTOs;
 using homework_12.Mappers;
 using homework_12.Repositories;
+using Microsoft.AspNetCore.OutputCaching;
 using Microsoft.Extensions.Caching.Hybrid;
 
 namespace homework_12.Services;
 
 public class ArticleService(IArticleRepository repository, HybridCache cache, 
-    ILogger<ArticleService> logger) : IArticleService
+    ILogger<ArticleService> logger, IOutputCacheStore outputCacheStore) : IArticleService
 {
     public async Task<List<ArticleDto>> ListArticles(CancellationToken ct)
     {
@@ -45,6 +46,7 @@ public class ArticleService(IArticleRepository repository, HybridCache cache,
         var article = await repository.Insert(dto.ToModel(), ct);
         
         await cache.RemoveAsync(CacheKeys.ArticleListCacheKey, ct);
+        await outputCacheStore.EvictByTagAsync(CacheKeys.ArticleListPolicyTag, ct);
         
         return article.ToDto();
     }
@@ -60,6 +62,7 @@ public class ArticleService(IArticleRepository repository, HybridCache cache,
         
         await cache.RemoveAsync(CacheKeys.ArticleListCacheKey, ct);
         await cache.RemoveAsync(CacheKeys.ArticleCacheKey + article.Id, ct);
+        await outputCacheStore.EvictByTagAsync(CacheKeys.ArticleListPolicyTag, ct);
 
         return article.ToDto();
     }
@@ -73,6 +76,7 @@ public class ArticleService(IArticleRepository repository, HybridCache cache,
         
         await cache.RemoveAsync(CacheKeys.ArticleListCacheKey, ct);
         await cache.RemoveAsync(CacheKeys.ArticleCacheKey + id, ct);
+        await outputCacheStore.EvictByTagAsync(CacheKeys.ArticleListPolicyTag, ct);
             
         return true;
     }

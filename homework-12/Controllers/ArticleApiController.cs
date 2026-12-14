@@ -1,6 +1,7 @@
 ﻿using homework_12.DTOs;
 using homework_12.Services;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.OutputCaching;
 
 namespace homework_12.Controllers;
 
@@ -9,6 +10,7 @@ namespace homework_12.Controllers;
 public class ArticleApiController(IArticleService service) : ControllerBase
 {
     [HttpGet]
+    [OutputCache(PolicyName = CacheKeys.ArticleListApiPolicy)]
     public async Task<ActionResult<List<ArticleDto>>> Index([FromQuery] string? author, CancellationToken ct)
     {
         List<ArticleDto> articles;
@@ -26,6 +28,7 @@ public class ArticleApiController(IArticleService service) : ControllerBase
     }
 
     [HttpGet("{id:int}")]
+    [OutputCache(PolicyName = CacheKeys.ArticleApiPolicy)]
     public async Task<ActionResult<ArticleDto>> Details([FromRoute] int id, CancellationToken ct)
     {
         try
