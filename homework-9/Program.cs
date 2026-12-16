@@ -29,6 +29,5 @@ using (var scope = app.Services.CreateScope())
 }
 
 app.MapBooks();
-app.MapWeather();
 
 app.Run();
