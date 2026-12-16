@@ -11,72 +11,55 @@ public class BookService(IBookRepository repository, ICacheStrategy cache)
     private const string BookListCacheKey = "BookList";
     private const string BookCacheKey = "book-";
     
-    public async Task<List<BookDto>> GetBooks()
+    public async Task<List<BookDto>> GetBooks(CancellationToken ct)
     {
-        // задание 1
-        // return await cache.GetOrCreateAsync(BookListCacheKey, async () =>
-        // {
-        //     var books = await repository.FindAll();
-        //     return books.ToDto();
-        // });
-        
-        // задание 3
-        return await cache.GetOrCreateAsync(BookListCacheKey, async () =>
+        return await cache.GetOrCreateAsync(BookListCacheKey, async cancellationToken =>
         {
-            var books = await repository.FindAll();
+            var books = await repository.FindAll(cancellationToken);
             return books.ToDto();
-        }, new MemoryCacheEntryOptions().SetSize(4).SetPriority(CacheItemPriority.High));
+        }, ct);
     }
 
-    public async Task<BookDto> GetBookById(int id)
+    public async Task<BookDto> GetBookById(int id, CancellationToken ct)
     {
-        // задание 1
-        // return await cache.GetOrCreateAsync(BookCacheKey + id, async () =>
-        // {
-        //     var book = await repository.FindById(id);
-        //
-        //     return book?.ToDto() ?? throw new KeyNotFoundException("Product not found");
-        // });
-        
-        // задание 3
-        return await cache.GetOrCreateAsync(BookCacheKey + id, async () =>
+        return await cache.GetOrCreateAsync(BookCacheKey + id, async cancellationToken =>
         {
-            var book = await repository.FindById(id);
-
-            return book?.ToDto() ?? throw new KeyNotFoundException("Product not found");
-        }, new MemoryCacheEntryOptions().SetSize(1).SetPriority(CacheItemPriority.Low));
+            var book = await repository.FindById(id, cancellationToken);
+        
+            return book?.ToDto() ?? throw new KeyNotFoundException("Book not found");
+        }, ct);
     }
 
-    public async Task<BookDto> CreateBook(BookCreateDto dto)
+    public async Task<BookDto> CreateBook(BookCreateDto dto, CancellationToken ct)
     {
-        var book = await repository.Add(dto.ToModel());
+        var book = await repository.Add(dto.ToModel(), ct);
 
-        await cache.InvalidateAsync(BookListCacheKey);
+        await cache.InvalidateAsync(BookListCacheKey, ct);
         
         return book.ToDto();
     }
     
-    public async Task<BookDto> UpdateBook(BookDto dto)
+    public async Task<BookDto> UpdateBook(BookDto dto, CancellationToken ct)
     {
-        var book = await repository.Update(dto.ToModel());
+        var book = await repository.Update(dto.ToModel(), ct);
 
         if (book is null)
         {
             throw new KeyNotFoundException($"Book with id {dto.Id} not found");
         }
         
-        await cache.InvalidateAsync(BookListCacheKey);
-        await cache.InvalidateAsync(BookCacheKey + book.Id);
+        await cache.InvalidateAsync(BookListCacheKey, ct);
+        await cache.InvalidateAsync(BookCacheKey + book.Id, ct);
         
         return book.ToDto();
     }
 
-    public async Task DeleteBook(int id)
+    public async Task DeleteBook(int id, CancellationToken ct)
     {
-        if (await repository.DeleteById(id))
+        if (await repository.DeleteById(id, ct))
         {
-            await cache.InvalidateAsync(BookListCacheKey);
-            await cache.InvalidateAsync(BookCacheKey + id);
+            await cache.InvalidateAsync(BookListCacheKey, ct);
+            await cache.InvalidateAsync(BookCacheKey + id, ct);
         }
     }
 }

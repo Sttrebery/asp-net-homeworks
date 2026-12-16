@@ -6,30 +6,30 @@ namespace homework_9.Repositories;
 
 public class EfBookRepository(AppDbContext context) : IBookRepository
 {
-    public async Task<List<Book>> FindAll()
+    public async Task<List<Book>> FindAll(CancellationToken ct)
     {
-        return await context.Books.AsNoTracking().ToListAsync();
+        return await context.Books.AsNoTracking().ToListAsync(ct);
     }
 
-    public async Task<Book?> FindById(int id)
+    public async Task<Book?> FindById(int id, CancellationToken ct)
     {
-        return await context.Books.AsNoTracking().FirstOrDefaultAsync(b => b.Id == id);
+        return await context.Books.AsNoTracking().FirstOrDefaultAsync(b => b.Id == id, ct);
     }
 
-    public async Task<Book> Add(Book book)
+    public async Task<Book> Add(Book book, CancellationToken ct)
     {
-        await context.Books.AddAsync(book);
-        await context.SaveChangesAsync();
+        await context.Books.AddAsync(book, ct);
+        await context.SaveChangesAsync(ct);
         
         return book;
     }
 
-    public async Task<Book> Update(Book book)
+    public async Task<Book> Update(Book book, CancellationToken ct)
     {
         try
         {
             context.Books.Update(book);
-            await context.SaveChangesAsync();
+            await context.SaveChangesAsync(ct);
         
             return book;
         }
@@ -39,9 +39,9 @@ public class EfBookRepository(AppDbContext context) : IBookRepository
         }
     }
 
-    public async Task<bool> DeleteById(int id)
+    public async Task<bool> DeleteById(int id, CancellationToken ct)
     {
-        var book = await FindById(id);
+        var book = await FindById(id, ct);
 
         if (book is null)
         {
@@ -49,7 +49,7 @@ public class EfBookRepository(AppDbContext context) : IBookRepository
         }
         
         context.Books.Remove(book);
-        await context.SaveChangesAsync();
+        await context.SaveChangesAsync(ct);
             
         return true;
 

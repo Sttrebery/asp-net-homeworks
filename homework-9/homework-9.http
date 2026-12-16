@@ -5,7 +5,7 @@ GET {{urlBase}}/books
 Accept: application/json
 
 ### get book by id
-GET {{urlBase}}/books/1
+GET {{urlBase}}/books/3
 Accept: application/json
 
 
@@ -15,8 +15,8 @@ Accept: application/json
 Content-Type: application/json
 
 {
-  "name": "Clean Code",
-  "author": "Robert Martin"
+  "name": "Alice in Wonderland",
+  "author": "Lewis Carrol"
 }
 
 ###

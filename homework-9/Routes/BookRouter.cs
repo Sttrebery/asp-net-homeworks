@@ -8,16 +8,16 @@ public static class BookRouter
 {
     public static void MapBooks(this IEndpointRouteBuilder app)
     {
-        app.MapGet("/books", async (HttpContext _, BookService service) =>
+        app.MapGet("/books", async (BookService service, CancellationToken ct) =>
         {
-            return Results.Ok(await service.GetBooks());
+            return Results.Ok(await service.GetBooks(ct));
         });
 
-        app.MapGet("/books/{id:int}", async (HttpContext _, int id, BookService service) =>
+        app.MapGet("/books/{id:int}", async (int id, BookService service, CancellationToken ct) =>
         {
             try
             {
-                return Results.Ok(await service.GetBookById(id));
+                return Results.Ok(await service.GetBookById(id, ct));
             }
             catch (KeyNotFoundException)
             {
@@ -25,18 +25,18 @@ public static class BookRouter
             }
         });
 
-        app.MapPost("/books", async ([FromBody] BookCreateDto dto, BookService service) =>
+        app.MapPost("/books", async ([FromBody] BookCreateDto dto, BookService service, CancellationToken ct) =>
         {
-            var book = await service.CreateBook(dto);
+            var book = await service.CreateBook(dto, ct);
             
             return Results.Created($"/books/{book.Id}", book);
         });
         
-        app.MapPut("/books", async ([FromBody] BookDto dto, BookService service) =>
+        app.MapPut("/books", async ([FromBody] BookDto dto, BookService service, CancellationToken ct) =>
         {
             try
             {
-                var book = await service.UpdateBook(dto);
+                var book = await service.UpdateBook(dto, ct);
             
                 return Results.NoContent();
             }
@@ -47,9 +47,9 @@ public static class BookRouter
             
         });
         
-        app.MapDelete("/books/{id:int}", async (int id, BookService service) =>
+        app.MapDelete("/books/{id:int}", async (int id, BookService service, CancellationToken ct) =>
         {
-            await service.DeleteBook(id);
+            await service.DeleteBook(id, ct);
             
             return Results.NoContent();
         });
